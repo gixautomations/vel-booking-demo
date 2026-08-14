@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vel Aesthetic Clinics — AI WhatsApp Booking Demo</title>
+
+<!-- ─── LINK PREVIEW (WhatsApp / iMessage / LinkedIn) ───────────────────────
+     REQUIRED BEFORE SENDING: replace https://gixautomations.github.io/vel-booking-demo with your real
+     deployed URL (e.g. https://demo.gixsolutions.com). WhatsApp needs an
+     ABSOLUTE url for og:image or the card renders without a picture.
+     One-liner:  sed -i '' 's|https://gixautomations.github.io/vel-booking-demo|https://your.domain|g' index.html
+------------------------------------------------------------------------- -->
+<meta property="og:type"        content="website">
+<meta property="og:site_name"   content="Vel Aesthetic Clinics">
+<meta property="og:title"       content="Vel Aesthetic Clinics — AI WhatsApp Booking">
+<meta property="og:description" content="Interactive demo: patients book, confirm and reschedule on WhatsApp automatically. Your team only steps in when it matters.">
+<meta property="og:image"       content="https://gixautomations.github.io/vel-booking-demo/preview.png">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url"         content="https://gixautomations.github.io/vel-booking-demo/">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="Vel Aesthetic Clinics — AI WhatsApp Booking">
+<meta name="twitter:description" content="Interactive demo of an AI booking assistant, built by GIX Solutions.">
+<meta name="twitter:image"       content="https://gixautomations.github.io/vel-booking-demo/preview.png">
+<meta name="description"        content="Interactive demo of an AI-powered WhatsApp appointment booking system for Vel Aesthetic Clinics. Built by GIX Solutions.">
+<meta name="theme-color"        content="#0B3D3D">
+<meta name="robots"             content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23C9A84C'/><text x='50' y='68' font-size='58' font-weight='bold' text-anchor='middle' font-family='Arial'>V</text></svg>">
+<style>
+:root {
+  --teal-dark: #0B5C5C;
+  --teal: #0D7A7A;
+  --teal-light: #E6F5F5;
+  --gold: #C9A84C;
+  --gold-light: #FBF5E6;
+  --white: #FFFFFF;
+  --gray-50: #F8FAFB;
+  --gray-100: #F0F2F4;
+  --gray-200: #E2E6EA;
+  --gray-400: #9CA8B3;
+  --gray-600: #5A6475;
+  --gray-800: #1E2833;
+  --green-wa: #075E54;
+  --green-wa-light: #128C7E;
+  --green-bubble: #D9FDD3;
+  --wa-bg: #EAE3D8;
+  --red: #D93025;
+  --orange: #E8A020;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--gray-100);
+  min-height: 100vh;
+  color: var(--gray-800);
+  font-size: 14px;
+}
+
+/* DEMO BANNER */
+.demo-banner {
+  background: #F59E0B;
+  color: #1C1100;
+  text-align: center;
+  padding: 7px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* APP HEADER */
+.app-header {
+  background: linear-gradient(135deg, #0B3D3D 0%, #0D6A6A 100%);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.app-header-left { display: flex; align-items: center; gap: 14px; }
+.vel-logo {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 16px; color: #1C1100;
+  letter-spacing: -1px;
+}
+.app-header-title h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+.app-header-title p { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+.header-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,0.8);
+  letter-spacing: 0.4px;
+}
+.header-right { display: flex; align-items: center; gap: 10px; }
+.btn-reset {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white; padding: 7px 16px; border-radius: 20px;
+  cursor: pointer; font-size: 12px; font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-reset:hover { background: rgba(255,255,255,0.22); }
+.powered-by { font-size: 10px; color: rgba(255,255,255,0.45); }
+
+/* MAIN LAYOUT */
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 105px);
+}
+
+/* PANEL */
+.panel { display: flex; flex-direction: column; gap: 12px; }
+.panel-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--gray-600);
+}
+.panel-label .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.dot-green { background: #22C55E; }
+.dot-teal { background: var(--teal); }
+
+/* PHONE FRAME */
+.phone-wrapper { display: flex; justify-content: center; }
+.phone-frame {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  height: 620px;
+}
+
+/* WHATSAPP HEADER */
+.wa-header {
+  background: var(--green-wa);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.wa-back { color: rgba(255,255,255,0.8); font-size: 20px; cursor: pointer; }
+.wa-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #0D7A7A, #0B5C5C);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: white; flex-shrink: 0;
+}
+.wa-contact { flex: 1; }
+.wa-contact-name { font-size: 14px; font-weight: 600; color: white; }
+.wa-contact-status { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+.wa-icons { display: flex; gap: 18px; color: rgba(255,255,255,0.8); font-size: 18px; }
+
+/* WHATSAPP MESSAGES */
+.wa-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  background: var(--wa-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5b9a9' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.wa-messages::-webkit-scrollbar { width: 4px; }
+.wa-messages::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+
+/* DATE DIVIDER */
+.date-divider {
+  text-align: center; margin: 6px 0;
+}
+.date-divider span {
+  background: rgba(255,255,255,0.75);
+  padding: 3px 10px; border-radius: 8px;
+  font-size: 11px; color: var(--gray-600); font-weight: 500;
+}
+
+/* MESSAGE BUBBLES */
+.msg-wrap { display: flex; flex-direction: column; max-width: 82%; }
+.msg-wrap.sent { align-self: flex-end; align-items: flex-end; }
+.msg-wrap.received { align-self: flex-start; align-items: flex-start; }
+
+.bubble {
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  position: relative;
+  word-break: break-word;
+}
+.bubble.sent {
+  background: var(--green-bubble);
+  color: var(--gray-800);
+  border-bottom-right-radius: 3px;
+}
+.bubble.received {
+  background: white;
+  color: var(--gray-800);
+  border-bottom-left-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.bubble-time {
+  font-size: 10px; color: var(--gray-400);
+  margin-top: 2px;
+  display: flex; align-items: center; gap: 3px;
+}
+.bubble-time.sent { justify-content: flex-end; }
+.check-marks { color: #53BDEB; font-size: 12px; }
+
+/* OPTION BUTTONS */
+.options-wrap {
+  display: flex; flex-direction: column; gap: 6px;
+  align-self: flex-start; max-width: 82%; margin-top: 4px;
+}
+.option-btn {
+  background: white;
+  border: 1.5px solid var(--green-wa-light);
+  color: var(--green-wa-light);
+  padding: 8px 14px; border-radius: 22px;
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  text-align: center; transition: all 0.15s;
+  white-space: nowrap;
+}
+.option-btn:hover { background: #E8F8F6; }
+.option-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* TYPING INDICATOR */
+.typing-wrap {
+  align-self: flex-start;
+  display: none;
+}
+.typing-wrap.visible { display: flex; }
+.typing-bubble {
+  background: white;
+  border-radius: 10px;
+  border-bottom-left-radius: 3px;
+  padding: 10px 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  display: flex; gap: 4px; align-items: center;
+}
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gray-400);
+  animation: typingBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* WHATSAPP INPUT */
+.wa-input-area {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px;
+  background: var(--gray-100);
+  border-top: 1px solid var(--gray-200);
+  flex-shrink: 0;
+}
+.wa-input {
+  flex: 1;
+  border: none;
+  background: white;
+  border-radius: 24px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+  color: var(--gray-800);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.wa-input::placeholder { color: var(--gray-400); }
+.wa-send {
+  width: 42px; height: 42px;
+  background: var(--green-wa);
+  border: none; border-radius: 50%;
+  cursor: pointer; color: white; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; flex-shrink: 0;
+}
+.wa-send:hover { background: var(--green-wa-light); }
+
+/* QUICK SCENARIO BUTTONS */
+.scenario-bar {
+  background: white;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.scenario-bar p { font-size: 11px; color: var(--gray-400); font-weight: 600; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.scenario-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.scenario-btn {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  border: 1.5px solid var(--teal-light);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer; font-size: 12px; font-weight: 600;
+  transition: all 0.15s;
+}
+.scenario-btn:hover { background: #C8EAEA; border-color: var(--teal); }
+.scenario-btn.orange { background: #FFF3E0; color: #B45309; border-color: #FFF3E0; }
+.scenario-btn.orange:hover { background: #FFE0B2; }
+.scenario-btn.red { background: #FEE2E2; color: #991B1B; border-color: #FEE2E2; }
+.scenario-btn.red:hover { background: #FECACA; }
+
+/* DASHBOARD */
+.dashboard { display: flex; flex-direction: column; gap: 16px; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 14px;
+}
+.stat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.stat-icon.teal { background: var(--teal-light); }
+.stat-icon.green { background: #DCFCE7; }
+.stat-icon.gold { background: var(--gold-light); }
+.stat-icon.orange { background: #FFF7ED; }
+.stat-value { font-size: 26px; font-weight: 800; color: var(--gray-800); line-height: 1; }
+.stat-label { font-size: 11px; color: var(--gray-400); font-weight: 600; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* DASHBOARD CARDS */
+.dash-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.dash-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.dash-card-header h3 { font-size: 13px; font-weight: 700; color: var(--gray-800); }
+.dash-card-header .count-badge {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 12px;
+}
+
+/* APPOINTMENTS TABLE */
+.appt-table { width: 100%; border-collapse: collapse; }
+.appt-table th {
+  font-size: 10.5px; font-weight: 700;
+  color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 10px 16px; text-align: left;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+}
+.appt-table td {
+  padding: 11px 16px; font-size: 12.5px; color: var(--gray-800);
+  border-bottom: 1px solid var(--gray-100); vertical-align: middle;
+}
+.appt-table tr:last-child td { border-bottom: none; }
+.appt-table tr.new-booking td { background: #F0FDF4; animation: flashRow 2s ease-out; }
+@keyframes flashRow {
+  0% { background: #BBFBD0; }
+  100% { background: #F0FDF4; }
+}
+.appt-row:hover td { background: var(--gray-50); }
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 9px; border-radius: 12px;
+  font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+.status-confirmed { background: #DCFCE7; color: #166534; }
+.status-pending { background: #FEF9C3; color: #854D0E; }
+.status-cancelled { background: #FEE2E2; color: #991B1B; }
+.status-rescheduled { background: #EDE9FE; color: #5B21B6; }
+.status-automated { background: var(--teal-light); color: var(--teal-dark); }
+
+.source-tag {
+  font-size: 10px; font-weight: 600;
+  background: var(--teal-light); color: var(--teal-dark);
+  padding: 2px 7px; border-radius: 10px; display: inline-block;
+}
+.source-tag.manual { background: var(--gray-100); color: var(--gray-600); }
+
+/* REMINDERS */
+.reminder-list { padding: 8px 0; }
+.reminder-item {
+  padding: 12px 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.reminder-item:last-child { border-bottom: none; }
+.reminder-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #FFF7ED; color: #C2410C;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.reminder-info { flex: 1; }
+.reminder-patient { font-size: 12.5px; font-weight: 600; color: var(--gray-800); }
+.reminder-detail { font-size: 11.5px; color: var(--gray-400); margin-top: 2px; }
+.reminder-time-tag {
+  font-size: 10.5px; font-weight: 700;
+  background: #FFF7ED; color: #C2410C;
+  padding: 2px 8px; border-radius: 10px;
+}
+
+/* REMINDER PREVIEW POPUP */
+.reminder-preview {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  width: 360px;
+  overflow: hidden;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reminder-preview.visible { display: block; }
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(0.85); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+.reminder-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 999;
+}
+.reminder-overlay.visible { display: block; }
+.rp-header {
+  background: var(--green-wa); color: white;
+  padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+}
+.rp-header-info h4 { font-size: 13px; font-weight: 700; }
+.rp-header-info p { font-size: 11px; opacity: 0.7; }
+.rp-body { padding: 16px; }
+.rp-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-400); margin-bottom: 8px; }
+.rp-message {
+  background: var(--wa-bg); border-radius: 12px; padding: 14px;
+  font-size: 13px; line-height: 1.6; color: var(--gray-800);
+  margin-bottom: 14px;
+}
+.rp-message span.highlight { font-weight: 600; color: var(--teal-dark); }
+.rp-actions { display: flex; gap: 8px; margin-bottom: 14px; }
+.rp-action-btn {
+  flex: 1; padding: 9px; border-radius: 8px; border: none;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.rp-action-confirm { background: #DCFCE7; color: #166534; }
+.rp-action-reschedule { background: #EDE9FE; color: #5B21B6; }
+.rp-timing { display: flex; align-items: center; gap: 8px; }
+.rp-timing-icon { font-size: 16px; }
+.rp-timing-text { font-size: 11.5px; color: var(--gray-600); }
+.rp-close-btn {
+  display: block; width: 100%; margin-top: 12px;
+  padding: 10px; background: var(--gray-100); border: none;
+  border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+  color: var(--gray-600);
+}
+.rp-close-btn:hover { background: var(--gray-200); }
+
+/* CONVERSATION LOG */
+.conv-log { padding: 8px 0; }
+.conv-item {
+  padding: 12px 16px; display: flex; gap: 12px; align-items: flex-start;
+  border-bottom: 1px solid var(--gray-100); cursor: default;
+}
+.conv-item:last-child { border-bottom: none; }
+.conv-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.conv-name { font-size: 12.5px; font-weight: 600; color: var(--gray-800); }
+.conv-preview { font-size: 11.5px; color: var(--gray-400); margin-top: 2px; }
+.conv-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+.conv-time { font-size: 10.5px; color: var(--gray-400); }
+.conv-ai-badge { font-size: 10px; font-weight: 700; background: var(--teal-light); color: var(--teal-dark); padding: 2px 7px; border-radius: 10px; display: inline-block; margin-top: 4px; }
+
+/* VALUE CARD */
+.value-card {
+  background: linear-gradient(135deg, #0B3D3D 0%, #0D6A6A 100%);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: white;
+}
+.value-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 14px; opacity: 0.9; }
+.value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.value-item { display: flex; align-items: center; gap: 8px; }
+.value-item span:first-child { font-size: 16px; }
+.value-item span:last-child { font-size: 12px; opacity: 0.85; }
+
+/* EMPTY STATE */
+.empty-state { padding: 24px; text-align: center; color: var(--gray-400); font-size: 13px; }
+
+/* NOTIFICATION TOAST */
+.toast {
+  position: fixed; top: 80px; right: 20px;
+  background: var(--gray-800); color: white;
+  padding: 12px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(200%);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1001;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 4px solid #22C55E; }
+.toast.info { border-left: 4px solid var(--teal); }
+
+/* SCROLL TO BOTTOM INDICATOR */
+.scroll-hint { text-align: center; font-size: 11px; color: var(--gray-400); padding: 4px; }
+
+@media (max-width: 960px) {
+  .app-main { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .app-header { flex-wrap: wrap; gap: 8px; }
+}
+
+/* ── MOBILE VIEW SWITCHER + RESPONSIVE FIXES (added for phone viewing) ── */
+html, body { overflow-x: hidden; max-width: 100%; }
+/* grid/flex children default to min-width:auto, which lets a wide table push
+   the whole column past the viewport. Force them to shrink instead. */
+.app-main > *, .panel, .dashboard, .dash-card, .stats-grid,
+.reminder-item, .conv-item, .phone-wrapper { min-width: 0; }
+.dash-card { max-width: 100%; }
+.banner-short { display: none; }
+.view-tabs { display: none; }
+.tab-dot {
+  display: none; width: 7px; height: 7px; border-radius: 50%;
+  background: #22C55E; margin-left: 7px; vertical-align: middle;
+}
+.tab-dot.on { display: inline-block; animation: dotPulse 1.4s ease-in-out infinite; }
+@keyframes dotPulse { 0%,100% { opacity:1; transform:scale(1);} 50% { opacity:.45; transform:scale(1.35);} }
+
+@media (max-width: 960px) {
+  .app-main { grid-template-columns: 1fr; min-height: 0; padding: 14px; gap: 16px; }
+  .banner-long { display: none; }
+  .banner-short { display: inline; }
+  .demo-banner { padding: 8px 12px; font-size: 10.5px; line-height: 1.45; }
+  .app-header { padding: 11px 14px; }
+  .app-header-title h1 { font-size: 15px; }
+  .app-header-title p { display: none; }
+  .powered-by { display: none; }
+  .header-badge { display: none; }
+
+  .view-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    position: sticky; top: 0; z-index: 900;
+    padding: 9px 14px 8px; background: var(--gray-100);
+    box-shadow: 0 4px 12px -6px rgba(0,0,0,.18);
+  }
+  .view-tab {
+    appearance: none; border: 1px solid var(--gray-200); background: var(--white);
+    color: var(--gray-600); font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 10px 8px; border-radius: 999px; cursor: pointer; transition: all .18s;
+    white-space: nowrap;
+  }
+  .view-tab.active {
+    background: var(--teal-dark); border-color: var(--teal-dark); color: #fff;
+    box-shadow: 0 3px 10px -3px rgba(11,92,92,.55);
+  }
+  /* one panel at a time on phones */
+  #panel-patient, #panel-dash { display: none; }
+  body[data-view="patient"] #panel-patient { display: flex; }
+  body[data-view="dash"]    #panel-dash    { display: flex; }
+  .panel-label { display: none; }
+
+  .phone-wrapper { max-width: 100%; width: 100%; }
+  .phone-frame { border-radius: 14px; }
+  #messages { min-height: 320px; max-height: 58vh; }
+  .toast { left: 12px; right: 12px; top: auto; bottom: 16px; max-width: none;
+           transform: translateY(200%); }
+  .toast.show { transform: translateY(0); }
+  .scenario-bar { position: sticky; bottom: 0; }
+}
+@media (max-width: 960px) {
+  .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .stat-card { padding: 12px; gap: 10px; }
+  .stat-icon { width: 34px; height: 34px; font-size: 16px; }
+  .dash-card { overflow: hidden; }
+  .dash-card table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .value-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .view-tab { font-size: 11.5px; padding: 9px 6px; }
+  .app-main { padding: 10px; }
+  .stat-card { padding: 10px; }
+  .dash-card th:nth-child(5), .dash-card td:nth-child(5) { display: none; } /* hide SOURCE, shown in log */
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+      <span class="banner-long">⚠ DEMO — Clinic branches, hours, phone numbers &amp; treatments are Vel's real published details. All patients, appointments &amp; messages are simulated. No real messages are sent.</span>
+      <span class="banner-short">⚠ DEMO — simulated patients &amp; bookings. No real messages sent.</span>
+    </div>
+
+<header class="app-header">
+  <div class="app-header-left">
+    <div class="vel-logo">V</div>
+    <div class="app-header-title">
+      <h1>Vel Aesthetic Clinics</h1>
+      <p>AI WhatsApp Booking System — Live Demo</p>
+    </div>
+    <span class="header-badge">DEMO</span>
+  </div>
+  <div class="header-right">
+    <span class="powered-by">Powered by GIX Solutions</span>
+    <button class="btn-reset" onclick="resetDemo()">↺ Reset Demo</button>
+  </div>
+</header>
+
+<nav class="view-tabs" role="tablist" aria-label="Switch view">
+  <button class="view-tab active" data-view="patient" role="tab" aria-selected="true">💬 Patient view</button>
+  <button class="view-tab" data-view="dash" role="tab" aria-selected="false">📊 Staff dashboard<span class="tab-dot" id="tab-dot"></span></button>
+</nav>
+<main class="app-main" id="app-main">
+
+  <!-- LEFT PANEL: PATIENT VIEW -->
+  <div class="panel" id="panel-patient">
+    <div class="panel-label">
+      <span class="dot dot-green"></span>
+      Patient Experience (WhatsApp Simulation)
+    </div>
+
+    <div class="phone-wrapper">
+      <div class="phone-frame">
+        <!-- WA HEADER -->
+        <div class="wa-header">
+          <span class="wa-back">‹</span>
+          <div class="wa-avatar">V</div>
+          <div class="wa-contact">
+            <div class="wa-contact-name">Vel Aesthetic Clinics</div>
+            <div class="wa-contact-status" id="wa-status">AI Assistant · online</div>
+          </div>
+          <div class="wa-icons">
+            <span>📞</span>
+            <span>⋮</span>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="wa-messages" id="messages">
+          <div class="date-divider"><span>Today</span></div>
+
+          <div class="typing-wrap" id="typing-indicator">
+            <div class="typing-bubble">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="wa-input-area">
+          <input class="wa-input" id="user-input" type="text"
+            placeholder="Type a message..."
+            onkeydown="if(event.key==='Enter') sendUserMessage()">
+          <button class="wa-send" onclick="sendUserMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK SCENARIOS -->
+    <div class="scenario-bar">
+      <p>Quick Demo Scenarios</p>
+      <div class="scenario-btns">
+        <button class="scenario-btn" onclick="injectMessage('Hi, I\'d like to book an appointment')">📅 Book Appointment</button>
+        <button class="scenario-btn" onclick="injectMessage('Where are you located?')">📍 FAQ: Location</button>
+        <button class="scenario-btn" onclick="injectMessage('What treatments do you offer?')">💆 FAQ: Services</button>
+        <button class="scenario-btn orange" onclick="triggerReschedule()">🔄 Reschedule</button>
+        <button class="scenario-btn red" onclick="injectMessage('I need to cancel my appointment')">✕ Cancel</button>
+        <button class="scenario-btn" onclick="injectMessage('I want to speak to someone')">👤 Human Handoff</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: STAFF DASHBOARD -->
+  <div class="panel" id="panel-dash">
+    <div class="panel-label">
+      <span class="dot dot-teal"></span>
+      Staff Dashboard (Real-time)
+    </div>
+
+    <div class="dashboard">
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon teal">📋</div>
+          <div>
+            <div class="stat-value" id="stat-total">3</div>
+            <div class="stat-label">Total Today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🤖</div>
+          <div>
+            <div class="stat-value" id="stat-automated">2</div>
+            <div class="stat-label">AI Automated</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold">⏳</div>
+          <div>
+            <div class="stat-value" id="stat-pending">1</div>
+            <div class="stat-label">Pending Confirm</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">🔔</div>
+          <div>
+            <div class="stat-value" id="stat-reminders">2</div>
+            <div class="stat-label">Reminders Sent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>Today's Appointments</h3>
+          <span class="count-badge" id="appt-count">3</span>
+        </div>
+        <table class="appt-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Treatment</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="appt-tbody">
+            <tr class="appt-row">
+              <td><strong>Sarah M.</strong></td>
+              <td>Morpheus8</td>
+              <td>10:00 AM</td>
+              <td><span class="status-badge status-confirmed">Confirmed ✓</span></td>
+              <td><span class="source-tag">🤖 AI</span></td>
+            </tr>
+            <tr class="appt-row">
+              <td><strong>Maya R.</strong></td>
+              <td>Laser Hair Removal</td>
+              <td>2:30 PM</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+              <td><span class="source-tag manual">Manual</span></td>
+            </tr>
+            <tr class="appt-row">
+              <td><strong>Lara K.</strong></td>
+              <td>Injectables</td>
+              <td>5:00 PM</td>
+              <td><span class="status-badge status-confirmed">Confirmed ✓</span></td>
+              <td><span class="source-tag">🤖 AI</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- REMINDERS -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>Reminder Queue</h3>
+          <span class="count-badge" id="reminder-count">2</span>
+        </div>
+        <div class="reminder-list" id="reminder-list">
+          <div class="reminder-item">
+            <div class="reminder-icon">🔔</div>
+            <div class="reminder-info">
+              <div class="reminder-patient">Sarah M. — Morpheus8</div>
+              <div class="reminder-detail">Tomorrow 10:00 AM · Downtown Beirut</div>
+            </div>
+            <span class="reminder-time-tag">Sent ✓</span>
+          </div>
+          <div class="reminder-item">
+            <div class="reminder-icon">🔔</div>
+            <div class="reminder-info">
+              <div class="reminder-patient">Lara K. — Injectables</div>
+              <div class="reminder-detail">Tomorrow 5:00 PM · Kaslik</div>
+            </div>
+            <span class="reminder-time-tag">Sent ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSATION LOG -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>AI Conversation Log</h3>
+          <span class="count-badge" id="conv-count">2</span>
+        </div>
+        <div class="conv-log" id="conv-log">
+          <div class="conv-item">
+            <div class="conv-avatar">S</div>
+            <div>
+              <div class="conv-name">Sarah M.</div>
+              <div class="conv-preview">Booked Morpheus8 — Tomorrow 10:00 AM</div>
+            </div>
+            <div class="conv-meta">
+              <div class="conv-time">9:14 AM</div>
+              <span class="conv-ai-badge">AI Handled</span>
+            </div>
+          </div>
+          <div class="conv-item">
+            <div class="conv-avatar">L</div>
+            <div>
+              <div class="conv-name">Lara K.</div>
+              <div class="conv-preview">Booked Injectables — Tomorrow 5:00 PM</div>
+            </div>
+            <div class="conv-meta">
+              <div class="conv-time">11:32 AM</div>
+              <span class="conv-ai-badge">AI Handled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VALUE PROPOSITION -->
+      <div class="value-card">
+        <h3>What This System Does For You</h3>
+        <div class="value-grid">
+          <div class="value-item"><span>⚡</span><span>Instant 24/7 replies</span></div>
+          <div class="value-item"><span>📅</span><span>Automatic booking</span></div>
+          <div class="value-item"><span>🔔</span><span>Auto reminders</span></div>
+          <div class="value-item"><span>📉</span><span>Fewer no-shows</span></div>
+          <div class="value-item"><span>👩‍⚕️</span><span>Staff focus on care</span></div>
+          <div class="value-item"><span>🌙</span><span>Books while you sleep</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- REMINDER PREVIEW POPUP -->
+<div class="reminder-overlay" id="reminder-overlay" onclick="closeReminderPreview()"></div>
+<div class="reminder-preview" id="reminder-preview">
+  <div class="rp-header">
+    <div class="wa-avatar" style="width:36px;height:36px;font-size:13px;">V</div>
+    <div class="rp-header-info">
+      <h4>Vel Aesthetic Clinics</h4>
+      <p>Automated reminder · 24h before</p>
+    </div>
+  </div>
+  <div class="rp-body">
+    <div class="rp-label">Message sent automatically:</div>
+    <div class="rp-message" id="rp-message-text">
+      Hi <span class="highlight" id="rp-name">Patient</span>! Just a reminder that you have a <span class="highlight" id="rp-service">treatment</span> appointment at <strong>Vel Aesthetic Clinics</strong> tomorrow at <span class="highlight" id="rp-time">your time</span>.<br><br>
+      Reply <strong>CONFIRM</strong> to confirm your appointment, or <strong>RESCHEDULE</strong> if you'd like to choose a different time.
+    </div>
+    <div class="rp-actions">
+      <button class="rp-action-btn rp-action-confirm">✓ CONFIRM</button>
+      <button class="rp-action-btn rp-action-reschedule">↺ RESCHEDULE</button>
+    </div>
+    <div class="rp-timing">
+      <span class="rp-timing-icon">⏰</span>
+      <span class="rp-timing-text">This message is sent automatically 24 hours before the appointment. No staff action needed.</span>
+    </div>
+    <button class="rp-close-btn" onclick="closeReminderPreview()">Close Preview</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+// STATE & DATA
+// ─────────────────────────────────────────────────────────────
+const STATES = {
+  IDLE: 'idle', GREETED: 'greeted',
+  SERVICE: 'service', LOCATION: 'location',
+  DATE: 'date', TIME: 'time',
+  NAME: 'name', PHONE: 'phone',
+  CONFIRM: 'confirm', BOOKED: 'booked',
+  RESCHEDULE_DATE: 'reschedule_date',
+  RESCHEDULE_TIME: 'reschedule_time',
+  CANCEL_CONFIRM: 'cancel_confirm',
+  POST_BOOKING: 'post_booking',
+};
+
+let state = STATES.IDLE;
+let booking = { service: null, location: null, date: null, time: null, name: null, phone: null };
+let currentBookingId = null;
+let optionsDisabled = false;
+let statTotal = 3, statAuto = 2, statPending = 1, statReminders = 2, convCount = 2;
+
+const SERVICES = [
+  { id:'laser',     name:'Laser Hair Removal',      icon:'✨', duration:'45 min', cat:'Non-Surgical', kind:'direct',  kw:['laser','hair removal'] },
+  { id:'morpheus',  name:'Morpheus8',               icon:'⚡', duration:'60 min', cat:'Non-Surgical', kind:'direct',  kw:['morpheus','rf skin'] },
+  { id:'inject',    name:'Injectables',             icon:'💉', duration:'30 min', cat:'Non-Surgical', kind:'direct',  kw:['inject','botox','filler','wrinkle','lip'] },
+  { id:'micro',     name:'Microneedling',           icon:'🌸', duration:'45 min', cat:'Non-Surgical', kind:'direct',  kw:['microneedl','needling'] },
+  { id:'hairloss',  name:'Hair Loss Treatment',     icon:'🌱', duration:'45 min', cat:'Non-Surgical', kind:'direct',  kw:['hair loss','thinning','prp','balding'] },
+  { id:'ivdrip',    name:'IV Drip Therapy',         icon:'💧', duration:'45 min', cat:'Wellness',     kind:'direct',  kw:['iv','drip','vitamin'] },
+  { id:'nutrition', name:'Nutrition Consultation',  icon:'🥗', duration:'30 min', cat:'Wellness',     kind:'direct',  kw:['nutrition','diet','weight'] },
+  { id:'physio',    name:'Physiotherapy',           icon:'🧑‍⚕️', duration:'45 min', cat:'Wellness',     kind:'direct',  kw:['physio'] },
+  { id:'surgical',  name:'Surgical Consultation',   icon:'🏥', duration:'30 min', cat:'Surgical',     kind:'consult', kw:['surg','breast','bbl','butt','tummy','liposuction','lipo','armtite','arm tite','hair restoration','implant','augmentation'] },
+];
+
+const BRANCHES = {
+  'Downtown Beirut': {
+    phone: '+961 76 154 565',
+    map: 'https://maps.app.goo.gl/hr6RaVckvaH6vdSo8',
+    hoursText: 'Mon / Wed / Fri: 10:00 AM \u2013 7:00 PM\nTue / Thu: 9:00 AM \u2013 6:00 PM\nSat: 9:00 AM \u2013 1:00 PM\nSun: Closed',
+    // [dayIndex] = [openHour, closeHour] in 24h; null = closed. 0 = Sunday
+    hours: [null, [10,19], [9,18], [10,19], [9,18], [10,19], [9,13]],
+  },
+  'Kaslik': {
+    phone: '+961 70 782 082',
+    map: 'https://maps.app.goo.gl/8BbymrWu9aLbnW2d9',
+    hoursText: 'Mon / Wed / Fri: 10:00 AM \u2013 6:00 PM\nTue / Thu: 10:00 AM \u2013 8:00 PM\nSat: 9:00 AM \u2013 2:00 PM\nSun: Closed',
+    hours: [null, [10,18], [10,20], [10,18], [10,20], [10,18], [9,14]],
+  },
+};
+const LOCATIONS = Object.keys(BRANCHES);
+const CLINIC_EMAIL = 'info@vel-aesthetic.com';
+
+function getDateLabel(offset) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+let availableSlots = {};
+let activeBranch = 'Downtown Beirut';
+const bookedKeys = new Set();   // "Branch|Date|Time" - persists across branch rebuilds
+
+function fmtTime(h, m) {
+  const ap = h >= 12 ? 'PM' : 'AM';
+  const hh = h % 12 === 0 ? 12 : h % 12;
+  return `${hh}:${String(m).padStart(2,'0')} ${ap}`;
+}
+
+// Build real slots from the branch's published opening hours.
+// 90-minute intervals, last appointment starts at least 1h before closing.
+function slotsForDay(branch, dayIdx) {
+  const win = BRANCHES[branch].hours[dayIdx];
+  if (!win) return [];
+  const [open, close] = win;
+  const out = [];
+  let mins = open * 60;
+  while (mins <= (close - 1) * 60) {
+    out.push(fmtTime(Math.floor(mins / 60), mins % 60));
+    mins += 90;
+  }
+  return out;
+}
+
+function initSlots(branch) {
+  activeBranch = branch || activeBranch;
+  availableSlots = {};
+  let offset = 1, added = 0;
+  while (added < 4 && offset < 20) {
+    const d = new Date(); d.setDate(d.getDate() + offset);
+    const times = slotsForDay(activeBranch, d.getDay());
+    if (times.length) {
+      const label = getDateLabel(offset);
+      availableSlots[label] = times.filter(t => !bookedKeys.has(`${activeBranch}|${label}|${t}`));
+      added++;
+    }
+    offset++;
+  }
+}
+initSlots('Downtown Beirut');
+
+function getAvailableDates() {
+  return Object.keys(availableSlots).filter(d => availableSlots[d].length > 0);
+}
+
+// ─────────────────────────────────────────────────────────────
+// UI HELPERS
+// ─────────────────────────────────────────────────────────────
+function scrollToBottom() {
+  const msgs = document.getElementById('messages');
+  setTimeout(() => msgs.scrollTop = msgs.scrollHeight, 50);
+}
+
+function showToast(text, type = 'info') {
+  if (window.nudgeDashboard) window.nudgeDashboard();
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+function addMessage(text, type, options = null) {
+  const msgs = document.getElementById('messages');
+  const indicator = document.getElementById('typing-indicator');
+
+  const wrap = document.createElement('div');
+  wrap.className = `msg-wrap ${type}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = `bubble ${type}`;
+  bubble.innerHTML = text.replace(/\n/g, '<br>');
+
+  const timeEl = document.createElement('div');
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  timeEl.className = `bubble-time ${type}`;
+  timeEl.innerHTML = type === 'sent'
+    ? `${timeStr} <span class="check-marks">✓✓</span>`
+    : timeStr;
+
+  wrap.appendChild(bubble);
+  wrap.appendChild(timeEl);
+  msgs.insertBefore(wrap, indicator);
+
+  if (options && options.length > 0) {
+    const optWrap = document.createElement('div');
+    optWrap.className = 'options-wrap';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = typeof opt === 'object' ? opt.label : opt;
+      btn.onclick = () => {
+        if (optionsDisabled) return;
+        disableAllOptions();
+        injectMessage(typeof opt === 'object' ? opt.value : opt);
+      };
+      optWrap.appendChild(btn);
+    });
+    msgs.insertBefore(optWrap, indicator);
+  }
+
+  scrollToBottom();
+}
+
+function disableAllOptions() {
+  optionsDisabled = true;
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  setTimeout(() => { optionsDisabled = false; }, 500);
+}
+
+function showTyping() {
+  document.getElementById('typing-indicator').classList.add('visible');
+  scrollToBottom();
+}
+
+function hideTyping() {
+  document.getElementById('typing-indicator').classList.remove('visible');
+}
+
+function aiSay(text, options = null, delay = 1200) {
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMessage(text, 'received', options);
+  }, delay);
+}
+
+function updateStats() {
+  document.getElementById('stat-total').textContent = statTotal;
+  document.getElementById('stat-automated').textContent = statAuto;
+  document.getElementById('stat-pending').textContent = statPending;
+  document.getElementById('stat-reminders').textContent = statReminders;
+  document.getElementById('appt-count').textContent = statTotal;
+  document.getElementById('reminder-count').textContent = statReminders;
+  document.getElementById('conv-count').textContent = convCount;
+}
+
+function addAppointmentToTable(name, service, time, status = 'Confirmed ✓') {
+  const tbody = document.getElementById('appt-tbody');
+  const tr = document.createElement('tr');
+  tr.className = 'appt-row new-booking';
+  tr.innerHTML = `
+    <td><strong>${name}</strong></td>
+    <td>${service}</td>
+    <td>${time}</td>
+    <td><span class="status-badge status-confirmed">${status}</span></td>
+    <td><span class="source-tag">🤖 AI</span></td>
+  `;
+  tbody.appendChild(tr);
+  statTotal++; statAuto++; convCount++;
+  updateStats();
+}
+
+function addReminderToList(name, service, dateTime) {
+  const list = document.getElementById('reminder-list');
+  const item = document.createElement('div');
+  item.className = 'reminder-item';
+  item.innerHTML = `
+    <div class="reminder-icon">🔔</div>
+    <div class="reminder-info">
+      <div class="reminder-patient">${name} — ${service}</div>
+      <div class="reminder-detail">${dateTime}</div>
+    </div>
+    <span class="reminder-time-tag">Scheduled</span>
+  `;
+  list.appendChild(item);
+  statReminders++;
+  updateStats();
+
+  setTimeout(() => {
+    const tags = list.querySelectorAll('.reminder-time-tag');
+    const lastTag = tags[tags.length - 1];
+    if (lastTag) lastTag.textContent = 'Sent ✓';
+    showReminderPreview();
+  }, 3600);   // let the confirmation message land before the reminder pops
+}
+
+function addConversationLog(name, summary) {
+  const log = document.getElementById('conv-log');
+  const initial = name.charAt(0).toUpperCase();
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const item = document.createElement('div');
+  item.className = 'conv-item';
+  item.innerHTML = `
+    <div class="conv-avatar">${initial}</div>
+    <div>
+      <div class="conv-name">${name}</div>
+      <div class="conv-preview">${summary}</div>
+    </div>
+    <div class="conv-meta">
+      <div class="conv-time">${timeStr}</div>
+      <span class="conv-ai-badge">AI Handled</span>
+    </div>
+  `;
+  log.prepend(item);
+}
+
+// ─────────────────────────────────────────────────────────────
+// REMINDER PREVIEW
+// ─────────────────────────────────────────────────────────────
+function showReminderPreview() {
+  document.getElementById('rp-name').textContent = booking.name || 'Patient';
+  document.getElementById('rp-service').textContent = booking.service || 'treatment';
+  document.getElementById('rp-time').textContent = booking.time || 'your time';
+  document.getElementById('reminder-overlay').classList.add('visible');
+  document.getElementById('reminder-preview').classList.add('visible');
+}
+
+function closeReminderPreview() {
+  document.getElementById('reminder-overlay').classList.remove('visible');
+  document.getElementById('reminder-preview').classList.remove('visible');
+}
+
+// ─────────────────────────────────────────────────────────────
+// MESSAGE INPUT
+// ─────────────────────────────────────────────────────────────
+function sendUserMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  disableAllOptions();
+  addMessage(text, 'sent');
+  processInput(text);
+}
+
+function injectMessage(text) {
+  addMessage(text, 'sent');
+  processInput(text);
+}
+
+// ─────────────────────────────────────────────────────────────
+// AI BRAIN — STATE MACHINE
+// ─────────────────────────────────────────────────────────────
+function processInput(text) {
+  const lower = text.toLowerCase().trim();
+
+  // Global overrides
+  if (/\b(human|person|agent|staff|team|someone|speak to|talk to)\b/.test(lower)) {
+    return handleHandoff();
+  }
+  if (/\b(emergency|urgent|reaction|pain|allerg)\b/.test(lower)) {
+    return handleEmergency();
+  }
+
+  switch (state) {
+    case STATES.IDLE:
+    case STATES.GREETED:
+      if (/\b(book|appointment|schedule|reserve|want|hi|hello|hey|help)\b/.test(lower)) {
+        state = STATES.GREETED;
+        return handleGreeting(lower);
+      }
+      return handleFAQ(lower) || handleFallback();
+
+    case STATES.SERVICE:
+      return handleServiceSelection(text);
+
+    case STATES.LOCATION:
+      return handleLocationSelection(text);
+
+    case STATES.DATE:
+      return handleDateSelection(text);
+
+    case STATES.TIME:
+      return handleTimeSelection(text);
+
+    case STATES.NAME:
+      return handleNameInput(text);
+
+    case STATES.PHONE:
+      return handlePhoneInput(text);
+
+    case STATES.CONFIRM:
+      if (/\b(yes|confirm|correct|ok|sure|great|perfect|book it)\b/.test(lower)) {
+        return finalizeBooking();
+      } else if (/\b(no|change|edit|different|wrong)\b/.test(lower)) {
+        state = STATES.SERVICE;
+        aiSay("No problem! Let's start over. Which treatment would you like to book?",
+          SERVICES.map(s => ({ label: `${s.icon} ${s.name}`, value: s.name })));
+      } else {
+        aiSay("Just to confirm — shall I go ahead and book this appointment? Reply Yes to confirm or No to change details.",
+          [{ label: '✓ Yes, confirm', value: 'Yes, confirm' }, { label: '✕ No, change', value: 'No, change' }]);
+      }
+      break;
+
+    case STATES.BOOKED:
+    case STATES.POST_BOOKING:
+      if (/\b(reschedule|change|different time|move)\b/.test(lower)) {
+        return triggerReschedule();
+      } else if (/\b(cancel)\b/.test(lower)) {
+        return handleCancelConfirm();
+      } else if (/\b(thank|thanks|great|perfect)\b/.test(lower)) {
+        aiSay("You're so welcome! We look forward to seeing you at Vel. Have a wonderful day! 😊", null, 900);
+      } else {
+        return handleFAQ(lower) || aiSay("Is there anything else I can help you with?",
+          [{ label: '📅 Book another', value: 'Book another appointment' },
+           { label: '🔄 Reschedule', value: 'Reschedule my appointment' },
+           { label: '👤 Speak to team', value: 'I want to speak to someone' }], 800);
+      }
+      break;
+
+    case STATES.RESCHEDULE_DATE:
+      return handleRescheduleDateSelection(text);
+
+    case STATES.RESCHEDULE_TIME:
+      return handleRescheduleTimeSelection(text);
+
+    case STATES.CANCEL_CONFIRM:
+      if (/\b(yes|confirm|cancel it|please)\b/.test(lower)) {
+        return finalizeCancellation();
+      } else if (/\b(no|keep|don't|dont)\b/.test(lower)) {
+        state = STATES.POST_BOOKING;
+        aiSay("Great, your appointment is still booked! Is there anything else I can help you with?", null, 800);
+      } else {
+        aiSay("Would you like to proceed with the cancellation?",
+          [{ label: 'Yes, cancel it', value: 'Yes, cancel it' },
+           { label: 'No, keep it', value: 'No, keep my appointment' }], 800);
+      }
+      break;
+
+    default:
+      return handleFAQ(lower) || handleFallback();
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// FLOW HANDLERS
+// ─────────────────────────────────────────────────────────────
+function handleGreeting(lower) {
+  if (/\b(book|appointment|schedule)\b/.test(lower)) {
+    // If they already named the treatment, don't make them pick it from a menu again.
+    const named = SERVICES.find(sv =>
+      lower.includes(sv.name.toLowerCase()) || sv.kw.some(k => lower.includes(k)));
+    if (named) {
+      state = STATES.SERVICE;
+      return handleServiceSelection(named.name);
+    }
+    state = STATES.SERVICE;
+    aiSay("Of course! I'd be happy to help you book an appointment.\n\nWhich treatment would you like?",
+      SERVICES.map(s => ({ label: `${s.icon} ${s.name} (${s.duration})`, value: s.name })));
+  } else {
+    aiSay("Hi there! 👋 Welcome to Vel Aesthetic Clinics. I'm your virtual assistant.\n\nI can help you:\n• Book an appointment\n• Answer questions about our services\n• Reschedule or cancel a booking\n• Connect you with our team\n\nHow can I help you today?",
+      [{ label: '📅 Book an appointment', value: 'Book an appointment' },
+       { label: '💆 View treatments', value: 'What treatments do you offer?' },
+       { label: '📍 Find our clinic', value: 'Where are you located?' },
+       { label: '👤 Speak to the team', value: 'I want to speak to someone' }]);
+  }
+}
+
+function handleServiceSelection(text) {
+  const lower = text.toLowerCase();
+  let found = SERVICES.find(sv =>
+    lower.includes(sv.name.toLowerCase()) || lower.includes(sv.id) ||
+    sv.kw.some(k => lower.includes(k))
+  );
+
+  if (!found) {
+    const num = parseInt(lower);
+    if (num >= 1 && num <= SERVICES.length) found = SERVICES[num-1];
+  }
+  if (!found) {
+    return aiSay("I didn't quite catch that. Which treatment would you like?",
+      SERVICES.map(sv => ({ label: `${sv.icon} ${sv.name}`, value: sv.name })), 900);
+  }
+
+  // Surgical procedures are never booked as a direct slot. They route to a
+  // consultation with the surgical team first.
+  if (found.kind === 'consult') {
+    booking.service = 'Surgical Consultation';
+    booking.isConsult = true;
+    state = STATES.LOCATION;
+    return aiSay(
+      "Surgical procedures always start with an in-person consultation with our surgical team \u2014 I'm not able to book a procedure date directly, and I can't advise on whether a procedure is suitable for you.\n\nWhat I can do is book your consultation now.\n\nWhich branch works best?",
+      LOCATIONS.map(l => ({ label: `\ud83d\udccd ${l}`, value: l }))
+    );
+  }
+
+  booking.service = found.name;
+  booking.isConsult = false;
+  state = STATES.LOCATION;
+  aiSay(`${booking.service} \u2014 got it.\n\nWhich branch would you prefer?`,
+    LOCATIONS.map(l => ({ label: `\ud83d\udccd ${l}`, value: l })));
+}
+
+function handleLocationSelection(text) {
+  const lower = text.toLowerCase();
+  if (lower.includes('downtown') || lower.includes('dt') || lower.includes('beirut')) {
+    booking.location = 'Downtown Beirut';
+  } else if (lower.includes('kaslik') || lower.includes('kas')) {
+    booking.location = 'Kaslik';
+  } else {
+    return aiSay("Which branch would you prefer?",
+      LOCATIONS.map(l => ({ label: `📍 ${l}`, value: l })), 800);
+  }
+
+  state = STATES.DATE;
+  initSlots(booking.location);          // real opening hours for THIS branch
+  const dates = getAvailableDates();
+  if (!dates.length) {
+    return aiSay("I'm sorry, there are no available slots at the moment. Please contact our team directly to arrange a time.", null);
+  }
+  aiSay(`Here are the next available dates at our ${booking.location} branch:`,
+    dates.map(d => ({ label: `\ud83d\udcc5 ${d}`, value: d })));
+}
+
+function handleDateSelection(text) {
+  const lower = text.toLowerCase();
+  const dates = getAvailableDates();
+  let found = dates.find(d => lower.includes(d.toLowerCase().split(',')[0].toLowerCase()));
+  if (!found) found = dates.find(d => lower.includes(d.toLowerCase()));
+  if (!found && /\b(tomorrow|tmrw)\b/.test(lower)) found = dates[0];
+  if (!found) {
+    const num = parseInt(lower);
+    if (num >= 1 && num <= dates.length) found = dates[num-1];
+  }
+
+  if (!found || !availableSlots[found] || availableSlots[found].length === 0) {
+    return aiSay("Which date works for you?",
+      dates.map(d => ({ label: `📅 ${d}`, value: d })), 800);
+  }
+
+  booking.date = found;
+  state = STATES.TIME;
+  const slots = availableSlots[found];
+  aiSay(`Here are the available times on ${found}:\n\nChoose the one that works best for you:`,
+    slots.map(t => ({ label: `🕐 ${t}`, value: t })));
+}
+
+function handleTimeSelection(text) {
+  const lower = text.toLowerCase().replace(/\./g,'');
+  const slots = availableSlots[booking.date] || [];
+  let found = slots.find(s => lower.includes(s.toLowerCase().replace(/\./g,'').replace(' ','').replace(':','')));
+  if (!found) found = slots.find(s => lower.includes(s.toLowerCase().split(' ')[0]));
+  if (!found) {
+    const num = parseInt(lower);
+    if (num >= 1 && num <= slots.length) found = slots[num-1];
+  }
+  if (!found && slots.length > 0) {
+    // Try to extract time pattern
+    const timeMatch = text.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);
+    if (timeMatch) {
+      const searchHour = parseInt(timeMatch[1]);
+      const ampm = timeMatch[3] ? timeMatch[3].toLowerCase() : '';
+      found = slots.find(s => {
+        const [h, mAMPM] = s.split(':');
+        const slotHour = parseInt(h);
+        const slotAMPM = s.toLowerCase().includes('pm') ? 'pm' : 'am';
+        return slotHour === searchHour && (!ampm || slotAMPM === ampm);
+      });
+    }
+  }
+
+  if (!found) {
+    return aiSay("Which time would you prefer?",
+      slots.map(t => ({ label: `🕐 ${t}`, value: t })), 800);
+  }
+
+  booking.time = found;
+  state = STATES.NAME;
+  aiSay("Almost there! Could I get your name for the booking?");
+}
+
+function handleNameInput(text) {
+  if (text.length < 2 || /^\d+$/.test(text)) {
+    return aiSay("Could I get your name for the booking?", null, 800);
+  }
+  booking.name = text.trim();
+  state = STATES.PHONE;
+  aiSay(`Nice to meet you, ${booking.name}! And your phone number so we can reach you if needed? (You can also skip this by typing "skip")`, null, 1000);
+}
+
+function handlePhoneInput(text) {
+  if (/skip/i.test(text)) {
+    booking.phone = 'Not provided';
+  } else if (text.replace(/[\s\-\+\(\)]/g,'').length >= 6) {
+    booking.phone = text.trim();
+  } else {
+    return aiSay("Could I get your phone number? Or type \"skip\" to continue without it.", null, 800);
+  }
+
+  state = STATES.CONFIRM;
+  aiSay(
+    `Here's your booking summary:\n\n` +
+    `👤 Name: ${booking.name}\n` +
+    `💆 Treatment: ${booking.service}\n` +
+    `📍 Branch: ${booking.location}\n` +
+    `📅 Date: ${booking.date}\n` +
+    `🕐 Time: ${booking.time}\n\n` +
+    `Shall I confirm this appointment?`,
+    [{ label: '✓ Yes, confirm booking', value: 'Yes, confirm' },
+     { label: '✕ No, change something', value: 'No, change something' }]
+  );
+}
+
+function finalizeBooking() {
+  // Remove slot from availability and remember it so a branch rebuild keeps it gone
+  bookedKeys.add(`${booking.location}|${booking.date}|${booking.time}`);
+  if (availableSlots[booking.date]) {
+    availableSlots[booking.date] = availableSlots[booking.date].filter(t => t !== booking.time);
+  }
+
+  currentBookingId = 'BK' + Date.now().toString().slice(-6);
+  state = STATES.BOOKED;
+
+  aiSay(
+    `You're all set, ${booking.name}! 🎉\n\n` +
+    `✅ Booking confirmed!\n\n` +
+    `📋 Ref: ${currentBookingId}\n` +
+    `💆 ${booking.service}\n` +
+    `📍 Vel Aesthetic Clinics — ${booking.location}\n` +
+    `📅 ${booking.date} at ${booking.time}\n\n` +
+    `We'll send you a reminder the day before your appointment. See you soon!`,
+    [{ label: '🔄 Reschedule', value: 'Reschedule my appointment' },
+     { label: '✕ Cancel', value: 'Cancel my appointment' },
+     { label: '❓ Ask a question', value: 'I have a question' }],
+    1400
+  );
+
+  // Update dashboard after confirmation
+  setTimeout(() => {
+    addAppointmentToTable(booking.name, booking.service, booking.time);
+    addReminderToList(booking.name, booking.service, `${booking.date} · ${booking.time} · ${booking.location}`);
+    addConversationLog(booking.name, `Booked ${booking.service} — ${booking.date} at ${booking.time}`);
+    showToast(`✓ New booking: ${booking.name} — ${booking.service}`, 'success');
+    state = STATES.POST_BOOKING;
+  }, 2000);
+}
+
+function triggerReschedule() {
+  if (state === STATES.IDLE || state === STATES.GREETED) {
+    aiSay("It looks like you don't have a current booking in this session. Would you like to book a new appointment?",
+      [{ label: '📅 Book an appointment', value: 'Book an appointment' }], 900);
+    return;
+  }
+  state = STATES.RESCHEDULE_DATE;
+  const dates = getAvailableDates();
+  aiSay(
+    "No problem at all! Let's find you a new time.\n\nHere are the available dates:",
+    dates.map(d => ({ label: `📅 ${d}`, value: d }))
+  );
+}
+
+function handleRescheduleDateSelection(text) {
+  const lower = text.toLowerCase();
+  const dates = getAvailableDates();
+  let found = dates.find(d => lower.includes(d.toLowerCase().split(',')[0].toLowerCase()));
+  if (!found && /tomorrow|tmrw/.test(lower)) found = dates[0];
+  if (!found) {
+    const num = parseInt(lower);
+    if (num >= 1 && num <= dates.length) found = dates[num-1];
+  }
+  if (!found) {
+    return aiSay("Which date would you like?",
+      dates.map(d => ({ label: `📅 ${d}`, value: d })), 800);
+  }
+  booking.date = found;
+  state = STATES.RESCHEDULE_TIME;
+  aiSay(`Available times on ${found}:`,
+    (availableSlots[found] || []).map(t => ({ label: `🕐 ${t}`, value: t })));
+}
+
+function handleRescheduleTimeSelection(text) {
+  const slots = availableSlots[booking.date] || [];
+  const lower = text.toLowerCase();
+  let found = slots.find(s => lower.includes(s.toLowerCase().split(' ')[0]));
+  if (!found) {
+    const num = parseInt(lower);
+    if (num >= 1 && num <= slots.length) found = slots[num-1];
+  }
+  if (!found) {
+    return aiSay("Which time would you prefer?",
+      slots.map(t => ({ label: `🕐 ${t}`, value: t })), 800);
+  }
+  booking.time = found;
+  state = STATES.POST_BOOKING;
+
+  if (availableSlots[booking.date]) {
+    availableSlots[booking.date] = availableSlots[booking.date].filter(t => t !== found);
+  }
+
+  aiSay(
+    `Done! Your appointment has been rescheduled. ✅\n\n` +
+    `📅 New time: ${booking.date} at ${booking.time}\n` +
+    `📍 ${booking.location}\n\n` +
+    `You'll receive a new reminder the day before. Is there anything else I can help you with?`, null, 1100
+  );
+
+  setTimeout(() => {
+    // Update last row in table
+    const rows = document.querySelectorAll('#appt-tbody tr.new-booking td:nth-child(3)');
+    if (rows.length) rows[rows.length-1].textContent = booking.time;
+    const statusCells = document.querySelectorAll('#appt-tbody tr.new-booking td:nth-child(4) span');
+    if (statusCells.length) {
+      statusCells[statusCells.length-1].className = 'status-badge status-rescheduled';
+      statusCells[statusCells.length-1].textContent = 'Rescheduled ↺';
+    }
+    showToast('↺ Appointment rescheduled', 'info');
+  }, 1500);
+}
+
+function handleCancelConfirm() {
+  if (!booking.service) {
+    state = STATES.IDLE;
+    return aiSay("It looks like you don't have an active booking in this session. Would you like to book an appointment?",
+      [{ label: '📅 Book an appointment', value: 'Book an appointment' }], 900);
+  }
+  state = STATES.CANCEL_CONFIRM;
+  aiSay(
+    `I can cancel your ${booking.service} appointment on ${booking.date} at ${booking.time}.\n\nAre you sure you'd like to cancel?`,
+    [{ label: 'Yes, cancel it', value: 'Yes, cancel it' },
+     { label: 'No, keep my appointment', value: 'No, keep my appointment' }]
+  );
+}
+
+function finalizeCancellation() {
+  // Release the slot
+  if (booking.date && booking.time && availableSlots[booking.date]) {
+    bookedKeys.delete(`${booking.location}|${booking.date}|${booking.time}`);
+    availableSlots[booking.date].push(booking.time);
+    // sort by real clock time, not alphabetically ("1:00 PM" must not precede "10:00 AM")
+    const mins = t => { const m = t.match(/(\d+):(\d+)\s*(AM|PM)/i); let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return h*60 + +m[2]; };
+    availableSlots[booking.date].sort((x,y) => mins(x) - mins(y));
+  }
+  state = STATES.GREETED;
+  aiSay(
+    `Your appointment has been cancelled. ✅\n\nWe're sorry to see you go! If you'd like to rebook at a later time, we're always here to help. Take care! 😊`,
+    [{ label: '📅 Book a new appointment', value: 'Book an appointment' }], 1100
+  );
+
+  // Update dashboard
+  setTimeout(() => {
+    const statusCells = document.querySelectorAll('#appt-tbody tr.new-booking td:nth-child(4) span');
+    if (statusCells.length) {
+      statusCells[statusCells.length-1].className = 'status-badge status-cancelled';
+      statusCells[statusCells.length-1].textContent = 'Cancelled ✕';
+    }
+    showToast('Appointment cancelled — slot released', 'info');
+  }, 1200);
+}
+
+// ─────────────────────────────────────────────────────────────
+// FAQ
+// ─────────────────────────────────────────────────────────────
+function handleFAQ(lower) {
+  if (/\b(where|locations?|address(es)?|branch(es)?|find you|directions|map)\b/.test(lower)) {
+    aiSay(
+      "We have two branches:\n\n\ud83d\udccd *Downtown, Beirut*\n\ud83d\udcde +961 76 154 565\n\ud83d\uddfa\ufe0f maps.app.goo.gl/hr6RaVckvaH6vdSo8\n\n\ud83d\udccd *Kaslik*\n\ud83d\udcde +961 70 782 082\n\ud83d\uddfa\ufe0f maps.app.goo.gl/8BbymrWu9aLbnW2d9\n\nWhich branch would you like to visit?",
+      [{ label: '\ud83d\udcc5 Book at Downtown', value: 'Book an appointment at Downtown Beirut' },
+       { label: '\ud83d\udcc5 Book at Kaslik', value: 'Book an appointment at Kaslik' }]
+    );
+    return true;
+  }
+  if (/\b(hours?|opening|open|closed?|closing|when are you|what time|schedule)\b/.test(lower)) {
+    aiSay(
+      "Here are our opening hours:\n\n\ud83d\udccd *Downtown, Beirut*\n" + BRANCHES['Downtown Beirut'].hoursText +
+      "\n\n\ud83d\udccd *Kaslik*\n" + BRANCHES['Kaslik'].hoursText +
+      "\n\nWould you like to book an appointment?",
+      [{ label: '\ud83d\udcc5 Book now', value: 'Book an appointment' }]
+    );
+    return true;
+  }
+  if (/\b(treatments?|services?|offers?|do you do|what can|procedures?)\b/.test(lower)) {
+    const cats = ['Non-Surgical','Wellness','Surgical'];
+    const list = cats.map(c => {
+      if (c === 'Surgical') {
+        return "*Surgical*\n\ud83c\udfe5 Breast Augmentation \u00b7 Brazilian Butt Lift \u00b7 Tummy Tuck \u00b7 Liposuction \u00b7 ArmTite \u00b7 Hair Restoration\n_(consultation required before booking)_";
+      }
+      return `*${c === 'Wellness' ? 'Health & Wellness' : c}*\n` +
+        SERVICES.filter(sv => sv.cat === c).map(sv => `${sv.icon} ${sv.name}`).join('\n');
+    }).join('\n\n');
+    aiSay(
+      `Here's what we offer at Vel:\n\n${list}\n\nWould you like to book one of these?`,
+      [{ label: '\ud83d\udcc5 Book an appointment', value: 'Book an appointment' }]
+    );
+    return true;
+  }
+  if (/\b(prices?|costs?|how much|fees?|rates?|pricing)\b/.test(lower)) {
+    aiSay(
+      "For the most accurate and up-to-date pricing, our team would be happy to help you directly.\n\nI'll connect you with a team member now! 👩‍⚕️",
+      null
+    );
+    setTimeout(() => handleHandoff(), 1500);
+    return true;
+  }
+  if (/\b(book|reschedule|cancel|appointment|how do i)\b/.test(lower)) {
+    state = STATES.SERVICE;
+    aiSay(
+      "Booking is easy! Just tell me which treatment you're interested in and I'll guide you through it step by step.\n\nWhich treatment would you like?",
+      SERVICES.map(s => ({ label: `${s.icon} ${s.name}`, value: s.name }))
+    );
+    return true;
+  }
+  if (/\b(park|parking)\b/.test(lower)) {
+    aiSay("I don't have parking details on hand yet \u2014 our team can confirm. You can reach them at " + CLINIC_EMAIL + " or on WhatsApp at the branch number.\n\n[In the live system, Vel adds this to the AI's knowledge base and it answers instantly.]", null);
+    return true;
+  }
+  return false;
+}
+
+// ─────────────────────────────────────────────────────────────
+// HANDOFF & EMERGENCY
+// ─────────────────────────────────────────────────────────────
+function handleHandoff() {
+  state = STATES.GREETED;
+  aiSay(
+    "Of course! I'll pass you over to our clinic team right away.\n\n🔔 A team member has been notified and will be in touch with you shortly.\n\n[DEMO: In the live system, this triggers an instant notification to the Vel staff dashboard so they can pick up the conversation.]\n\nIs there anything else I can help you with in the meantime?",
+    [{ label: '📅 Book while you wait', value: 'Book an appointment' }],
+    1100
+  );
+  setTimeout(() => {
+    showToast('⚡ Handoff alert sent to clinic team', 'info');
+  }, 2000);
+}
+
+function handleEmergency() {
+  state = STATES.GREETED;
+  aiSay(
+    "I'm very sorry to hear this. This needs immediate attention from our medical team.\n\n🚨 Please call us directly:\n📞 Downtown: +961 76 154 565\n📞 Kaslik: +961 70 782 082\n\nIf this is a medical emergency, please call 140 (Lebanon ambulance) immediately.\n\n[DEMO: In the live system, an urgent alert is sent instantly to clinic staff]",
+    null, 1000
+  );
+}
+
+function handleFallback() {
+  const responses = [
+    "I'm not sure I understood that. I can help you book an appointment, answer questions about our treatments, or connect you with our team.",
+    "Could you rephrase that? I'm here to help with bookings, treatment info, and general questions about Vel Aesthetic Clinics.",
+    "I didn't quite catch that. Would you like to book an appointment, or do you have a question I can help with?",
+  ];
+  aiSay(responses[Math.floor(Math.random() * responses.length)],
+    [{ label: '📅 Book appointment', value: 'Book an appointment' },
+     { label: '👤 Speak to team', value: 'I want to speak to someone' }], 900);
+}
+
+// ─────────────────────────────────────────────────────────────
+// RESET
+// ─────────────────────────────────────────────────────────────
+function resetDemo() {
+  state = STATES.IDLE;
+  booking = { service: null, location: null, date: null, time: null, name: null, phone: null };
+  currentBookingId = null;
+  initSlots();
+
+  const msgs = document.getElementById('messages');
+  const indicator = document.getElementById('typing-indicator');
+  msgs.innerHTML = '';
+  msgs.appendChild(indicator);
+
+  const dateDivider = document.createElement('div');
+  dateDivider.className = 'date-divider';
+  dateDivider.innerHTML = '<span>Today</span>';
+  msgs.insertBefore(dateDivider, indicator);
+
+  // Reset stats
+  statTotal = 3; statAuto = 2; statPending = 1; statReminders = 2; convCount = 2;
+  updateStats();
+
+  // Reset table
+  document.getElementById('appt-tbody').innerHTML = `
+    <tr class="appt-row">
+      <td><strong>Sarah M.</strong></td><td>Morpheus8</td><td>10:00 AM</td>
+      <td><span class="status-badge status-confirmed">Confirmed ✓</span></td>
+      <td><span class="source-tag">🤖 AI</span></td>
+    </tr>
+    <tr class="appt-row">
+      <td><strong>Maya R.</strong></td><td>Laser Hair Removal</td><td>2:30 PM</td>
+      <td><span class="status-badge status-pending">Pending</span></td>
+      <td><span class="source-tag manual">Manual</span></td>
+    </tr>
+    <tr class="appt-row">
+      <td><strong>Lara K.</strong></td><td>Injectables</td><td>5:00 PM</td>
+      <td><span class="status-badge status-confirmed">Confirmed ✓</span></td>
+      <td><span class="source-tag">🤖 AI</span></td>
+    </tr>`;
+
+  // Reset reminders
+  document.getElementById('reminder-list').innerHTML = `
+    <div class="reminder-item">
+      <div class="reminder-icon">🔔</div>
+      <div class="reminder-info">
+        <div class="reminder-patient">Sarah M. — Morpheus8</div>
+        <div class="reminder-detail">Tomorrow 10:00 AM · Downtown Beirut</div>
+      </div>
+      <span class="reminder-time-tag">Sent ✓</span>
+    </div>
+    <div class="reminder-item">
+      <div class="reminder-icon">🔔</div>
+      <div class="reminder-info">
+        <div class="reminder-patient">Lara K. — Injectables</div>
+        <div class="reminder-detail">Tomorrow 5:00 PM · Kaslik</div>
+      </div>
+      <span class="reminder-time-tag">Sent ✓</span>
+    </div>`;
+
+  // Reset conv log
+  document.getElementById('conv-log').innerHTML = `
+    <div class="conv-item">
+      <div class="conv-avatar">S</div>
+      <div><div class="conv-name">Sarah M.</div><div class="conv-preview">Booked Morpheus8 — Tomorrow 10:00 AM</div></div>
+      <div class="conv-meta"><div class="conv-time">9:14 AM</div><span class="conv-ai-badge">AI Handled</span></div>
+    </div>
+    <div class="conv-item">
+      <div class="conv-avatar">L</div>
+      <div><div class="conv-name">Lara K.</div><div class="conv-preview">Booked Injectables — Tomorrow 5:00 PM</div></div>
+      <div class="conv-meta"><div class="conv-time">11:32 AM</div><span class="conv-ai-badge">AI Handled</span></div>
+    </div>`;
+
+  closeReminderPreview();
+  document.getElementById('user-input').value = '';
+  showToast('Demo reset', 'info');
+
+  // Auto-start greeting
+  setTimeout(() => {
+    state = STATES.GREETED;
+    aiSay("Hi there! 👋 Welcome to Vel Aesthetic Clinics. I'm your virtual assistant.\n\nI can help you:\n• Book an appointment\n• Answer questions about our services\n• Reschedule or cancel a booking\n• Connect you with our team\n\nHow can I help you today?",
+      [{ label: '📅 Book an appointment', value: 'Book an appointment' },
+       { label: '💆 View treatments', value: 'What treatments do you offer?' },
+       { label: '📍 Find our clinic', value: 'Where are you located?' },
+       { label: '👤 Speak to the team', value: 'I want to speak to someone' }]);
+  }, 500);
+}
+
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  state = STATES.GREETED;
+  setTimeout(() => {
+    aiSay("Hi there! 👋 Welcome to Vel Aesthetic Clinics. I'm your virtual assistant.\n\nI can help you:\n• Book an appointment\n• Answer questions about our services\n• Reschedule or cancel a booking\n• Connect you with our team\n\nHow can I help you today?",
+      [{ label: '📅 Book an appointment', value: 'Book an appointment' },
+       { label: '💆 View treatments', value: 'What treatments do you offer?' },
+       { label: '📍 Find our clinic', value: 'Where are you located?' },
+       { label: '👤 Speak to the team', value: 'I want to speak to someone' }]);
+  }, 800);
+});
+
+// ── MOBILE VIEW SWITCHER ───────────────────────────────────────────────
+(function () {
+  const body = document.body;
+  body.setAttribute('data-view', 'patient');
+  const tabs = document.querySelectorAll('.view-tab');
+  const dot  = document.getElementById('tab-dot');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const v = t.dataset.view;
+    body.setAttribute('data-view', v);
+    tabs.forEach(x => {
+      const on = x === t;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (v === 'dash' && dot) dot.classList.remove('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  // When the dashboard updates while the patient view is open on a phone,
+  // pulse the tab so the viewer knows something happened over there.
+  window.nudgeDashboard = function () {
+    if (window.matchMedia('(max-width: 960px)').matches &&
+        body.getAttribute('data-view') !== 'dash' && dot) {
+      dot.classList.add('on');
+    }
+  };
+})();
+</script>
+</body>
+</html>
